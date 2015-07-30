@@ -7,7 +7,7 @@
 ### Functional programming <=> Imperative programming
 
 ### First-class value
-자바 8 이전 버전에서는 메서드와 클래스 그 자체가 값(first class)이 될수 없었다. 
+자바 8 이전 버전에서는 메서드와 클래스 그 자체가 값이 될수 없었다. 
  * 메서드를 값으로 취급할 수 있는 기능
  * 메서드 레퍼런스
  * 람다 : 익명함수 (이용할 수 있는 편리한 클래스나 메서드가 없을 때) 
@@ -76,3 +76,59 @@
 | () -> Thread.currentThread().dumpStack() | Thread.currentThread()::dumpStack |
 | (str, i) -> str.substring(i) | String::substring |
 | (String s) -> System.out.println(s) | System.out::println |
+| (s1, s2) -> s1.compareToIgnoreCase(s2) | String::compareToIgnoreCase |
+
+### 메서드 레퍼런스 만드는 방법
+ 1. 정적 메서드 레퍼런스
+  - Integer 의 parseInt 정적 메소드 => Integer::parseInt
+ 2. 다양한 형식의 인스턴스 메서드 레퍼런스
+  - String 의 length 인스턴스 메소드 => String::length
+  - (String s) -> s.length()
+ 3. 기존 객체의 인스턴스 메서드 레퍼런스
+  - 변수 transaction 의 인스턴스 메소드 getValue => transaction::getValue 
+  - () -> transaction.getValue()
+
+### 생성자 레퍼런스
+		
+| 람다 표현식 | 생성자 레퍼런스 |
+|:--|:--|
+| Supplier<Apple> c1 = () -> new Apple(); | Supplier<Apple> c1 = () -> Apple::new; |
+| Function<Integer, Apple> c2 = (weight> -> new Apple(weight); | Function<Integer, Apple> c2 = Apple:new |
+| BiFunction<String, Integer, Apple> c3 = (color, weight> -> new Apple(color, weight); | BiFunction<String, Integer, Apple> c3 = Apple:new |
+
+### 람다, 메서드 레퍼런스 활용
+1. 코드 전달
+```java
+public class AppleComparator implements Comparator<Apple> {
+    public int compare(Apple a1, Apple a2) {
+        return a1.getWeight().compareTo(a2.getWeight());
+    }
+}
+inventory.sort(new AppleComparator());
+```
+
+2. 익명 클래스 사용
+한번 사용될 클래스라면 익명 클래스를 이용하는 것이 좋다.
+```java
+inventory.sort(new Comparator<Apple>() {
+    public int compare(Apple a1, Apple a2) {
+        return a1.getWeight().compareTo(a2.getWeight());
+    }
+});
+```
+
+3. 람다 표현식 사용
+```java
+inventory.sort((a1, a2) -> a1.compareTo(a2.getWeight());
+```
+```java
+import static java.util.Comparator.comparing;
+inventory.sort(comparing((a) -> a.getWeight()));
+```
+
+4.메서드 레퍼런스 사용
+```java
+import static java.util.Comparator.comparing;
+inventory.sort(comparing(Apple::getWeight));
+```
+
