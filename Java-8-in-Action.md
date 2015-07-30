@@ -1,0 +1,78 @@
+## 1장. 자바 8을 눈여겨 봐야하는 이유
+
+### 병렬 처리 선행 조건
+ * 공유된 가변 데이터에 접근 하지 않는다.
+ * 이런 함수를 pure 함수, side-effect-free 함수, stateless 함수라 부른다.
+
+### Functional programming <=> Imperative programming
+
+### First-class value
+자바 8 이전 버전에서는 메서드와 클래스 그 자체가 값(first class)이 될수 없었다. 
+ * 메서드를 값으로 취급할 수 있는 기능
+ * 메서드 레퍼런스
+ * 람다 : 익명함수 (이용할 수 있는 편리한 클래스나 메서드가 없을 때) 
+
+### External iteration vs Internal iteration
+
+### 멀티쓰레딩은 어렵다
+ * 멀티 쓰레딩 환경에서 공유된 데이터 접근 및 갱신이 가능하므로 잘 제어하지 못하면 원치 않는 결과를 얻을 수 있다.
+ * 멀티쓰레딩 모델은 순차적 모델보다 다루기 어렵다.
+ * 두 개의 쓰레드가 적절하게 제어되지 못한 상태에서 공유된 sum 변수에 숫자를 더하면 문제가 발생할 수 있다.
+
+### 컬렉션 데이터를 처리할 때 반복되는 패턴
+ * 데이터를 필터링 (filtering)
+ * 데이터를 추출 (extracting)
+ * 데이터를 그룹화 (grouping)
+
+### 컬렉션 vs 스트림
+ * 컬렉션은 데이터를 어떻게 처리할지에 중점
+ * 스트림은 데이터에 어떤 계산을 할것인지 묘사하는 것에 중점
+
+### 디폴트 메서드
+
+***
+
+## 2장. 동작 파라메터화 코드 전달하기
+
+### DRY(Don’t repeat yourself)
+### 동작 파라메터화
+ * Strategy design pattern
+ * 코드를 메서드 인수로 전달
+ * 동작을 추상화해서 변화하는 요구사항에 대응할 수 있는 코드를 구현
+ * 동작을 전달하려면 인터페이스를 구현하는 클래스를 정의한다음에 인스턴스화해야한다.
+ * 클래스 선언과 인스턴스화를 동시에 수행하는 익명 클래스 제공
+ * 람다 표현식 이용
+
+***
+
+## 3장. 람다 표현식
+
+### 함수형 인터페이스
+ * 오직 하나의 추상 메서드를 지정하는 인터페이스 (Comparator, Runnable, Callable)
+ * 디폴트 메서드의 유무와는 상관없음
+
+### @FunctionalInterface
+ * Predicate : boolean test(T t)
+ * Consumer : void accept(T t)
+ * Function : R apply(T t)
+ * Boxing 에 대한 비용을 제거하기 위해 프리미티브 전용 함수형 인터페이스 제공 (IntPredicate)
+
+### 함수 디스크립터
+| Function descriptor | Functional Interface |
+|:--|:--|
+| T -> R | Function<T, R>
+| (int, int) -> int | IntBinaryOperator
+| T -> void | Consumer<T>
+| () -> T | Supplier<T>
+| (T, U) -> R | BiFunction<T, U, R>
+
+### 형식 검사, 형식 추론
+
+### 메서드 레퍼런스
+		
+| 람다 | 메서드 레퍼런스 단축 표현 |
+|:--|:--|
+| (Apple a) -> a.getWeight() | Apple::getWeight |
+| () -> Thread.currentThread().dumpStack() | Thread.currentThread()::dumpStack |
+| (str, i) -> str.substring(i) | String::substring |
+| (String s) -> System.out.println(s) | System.out::println |
