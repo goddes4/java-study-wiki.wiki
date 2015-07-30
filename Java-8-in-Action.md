@@ -97,7 +97,7 @@
 | BiFunction<String, Integer, Apple> c3 = (color, weight> -> new Apple(color, weight); | BiFunction<String, Integer, Apple> c3 = Apple:new |
 
 ### 람다, 메서드 레퍼런스 활용
-1. 코드 전달
+#### 1. 코드 전달
 ```java
 public class AppleComparator implements Comparator<Apple> {
     public int compare(Apple a1, Apple a2) {
@@ -107,7 +107,7 @@ public class AppleComparator implements Comparator<Apple> {
 inventory.sort(new AppleComparator());
 ```
 
-2. 익명 클래스 사용
+#### 2. 익명 클래스 사용
 한번 사용될 클래스라면 익명 클래스를 이용하는 것이 좋다.
 ```java
 inventory.sort(new Comparator<Apple>() {
@@ -117,7 +117,7 @@ inventory.sort(new Comparator<Apple>() {
 });
 ```
 
-3. 람다 표현식 사용
+#### 3. 람다 표현식 사용
 ```java
 inventory.sort((a1, a2) -> a1.compareTo(a2.getWeight());
 ```
@@ -126,9 +126,8 @@ import static java.util.Comparator.comparing;
 inventory.sort(comparing((a) -> a.getWeight()));
 ```
 
-4.메서드 레퍼런스 사용
+#### 4.메서드 레퍼런스 사용
 ```java
 import static java.util.Comparator.comparing;
 inventory.sort(comparing(Apple::getWeight));
 ```
-
