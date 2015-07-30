@@ -303,10 +303,71 @@ int calories = menu.stream()
 ```
 위 코드는 Stream<T> 에는 sum() 메소드가 존재하지 않으므로 에러가 발생한다.
 이를 위해 기본형 특화 스트림을 제공한다.
+
+#### 숫자 스트림으로 매핑
 ```java
 int calories = menu.stream()
                    .mapToInt(Dish::getCalories)
                    .sum();
 ```
+
+#### 객체 스트림으로 복원하기
+```java
+IntStream intStream = menu.stream().mapToInt(Dish::getCalories);
+Stream<Integer> stream = intStream.boxed();
+```
+
+#### OptionalInt
+```java
+IntStream intStream = IntStream.range(0, 0);
+OptionalInt max = intStream.max(); // OptionalInt.empty
+System.out.println(max.orElse(-1));
+```
+
+### 스트림 만들기
+
+#### 값으로 스트림 만들기
+```java
+Stream<String> stream = Stream.of("Java 8", "Lambdas");
+Stream<String> emptyStream = Stream.empty();
+```
+
+#### 배열로 스트림 만들기
+```java
+int[] numbers = {2, 3, 4, 5};
+IntStream stream = Arrays.stream(numbers);
+
+String[] names = {"Kim", "Terry"};
+Stream<String> strStream = Arrays.stream(names);
+```
+
+#### 파일로 스트림 만들기
+```java
+long uniqueWorkds = 0;
+try (Stream<String> lines = Files.lines(Paths.get("data.txt"))) {
+    uniqueWords = lines.flatMap(line -> Arrays.stream(line.split(" ")))
+                       .distinct().count();
+} catch (IOException e) {
+}
+```
+
+#### 함수로 무한 스트림 만들기
+iterate
+```java
+Stream.iterate(0, n -> n + 2)
+      .limit(10)
+      .forEach(System.out::println);
+```
+generate
+```java
+Stream.generate(Math::random)
+      .limit(5)
+      .forEach(System.out::println);
+```
+
+***
+
+## 6. 스트림으로 데이터 수집
+
 
 
