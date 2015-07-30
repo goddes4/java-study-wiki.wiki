@@ -126,6 +126,8 @@ import static java.util.Comparator.comparing;
 inventory.sort(comparing((a) -> a.getWeight()));
 ```
 
+***
+
 #### 4. 메서드 레퍼런스 사용
 ```java
 import static java.util.Comparator.comparing;
@@ -168,8 +170,12 @@ int result2 = h2.apply(1); // result2 is 3
 ```
 
 ## 4장. 스트림 소개
+데이터 처리 연산을 지원하도록 소스에서 추출된 연속된 요소
+ * 선언형 : 더 간결하고 가독성이 좋아진다.
+ * 조립할 수 있음 : 유연성이 좋아진다.
+ * 병렬화 : 성능이 좋아진다.
 
-### 예제) 저칼로리의 요리명을 반환하고, 칼로리를 기준으로 요리를 정렬 하라
+#### 예제) 저칼로리의 요리명을 반환하고, 칼로리를 기준으로 요리를 정렬 하라
 #### 자바 7
 ```java
 List<Dish> lowCaloricDishes = new ArrayList<>();
@@ -202,5 +208,105 @@ List<String> lowCaloricDishesname = mene.stream().filter(d -> d.getCalories() < 
                                                  .collect(toList());
 ```
 
+### 스트림과 컬렉션
+ * 컬렉션
+   - DVD
+   - 자료구조가 포함하는 모든 값을 메모리에 저장 (요소 추가, 삭제 가능)
+   - 생산자 중심 (supplier-driven)
+   - 외부 반복
+ * 스트림
+   - 스트리밍
+   - **요청할 때만 요소를 계산**하는 고정된 자료구조 (요소 추가, 삭제 불가)
+   - 요청 중심 (demand-driven manufacturing)
+   - 무제한 소수(2,3,5,7,11, ...)를 간단히 만들 수 있음
+   - 한번만 소비할 수 있음.
+   - 내부 반복
+
+### 스트림 연산
+
+#### 중간 연산
+ * filter, sorted, map
+
+#### 최종 연산
+ * forEach, collect, count
+
+***
+
+## 5장. 스트림 활용
+
+### 필터링과 슬라이싱
+ * filter, distinct, limit, skip
+
+### 매핑
+ * map, flatMap
+
+### 검색과 매칭
+ * allMatch, anyMatch, noneMatch, findFirst, findAny
+
+#### 쇼트 서킷 평가
+allMatch, noneMatch, findFirst, findAny, limit 등의 연산은 모든 스트림의 요소를 처리하지 않고 원하는 요소를 찾았으면 즉시 결과를 반환한다.
+
+#### Optional
+ * Optional<T> 는 값의 존재나 부재 여부를 표현하는 컨테이너 클래스다.
+ * isPresent() : 값을 포함하면 true, 그렇지 않으면 false
+ * ifPresent(Cunsumer<T> block) : 값이 있으면 주어진 블록 실행
+ * get() : 값이 존재하면 반환, 없으면 NoSuchElementException
+ * orElse(T other) : 값이 있으면 반환, 없으면 기본값 반환
+
+```java
+menu.stream()
+    .filter(Dish::isVegetarian)
+    .findAny()
+    .iFPresent(d -> System.out.println(d.getName()); // 값이 있으면 출력, 없으면 아무일도 일어나지 않음
+```
+
+#### findFirst와 findAny는 언제 사용하나?
+ * 병렬성에서는 첫 번째 요소를 찾기 어렵다.
+ * 요소의 반환 순서가 상관없다면 병렬스트림에서는 findAny를 사용한다.
+
+### 리듀싱
+ * 2개의 인수 (초기값, BinaryOperator<T>)
+#### java 7
+```java
+int sum = 0;
+for (int x: numbers) {
+    sum += x;
+}
+```
+#### java 8
+```java
+int sum1 = numbers.stream().reduce(0, (a, b) -> a + b);
+int sum2 = numbers.stream().reduce(0, Integer::sum);
+```
+
+#### reduce 메서드의 장점과 병렬화
+ * reduce를 이용하면 내부 반복이 추상화 되면서 병렬 처리가 가능하다.
+ * 외부 반복을 이용한 합계에서는 sum 변수를 공유해야 하므로 쉽게 병렬화 하기 어렵다.
+ * 강제적으로 동기화시킨다 하더라도 결국 병렬화로 얻어야 할 이득이 스레드간 소모적인 경쟁 때문에 상쇄되어 버린다.
+
+#### 스트림의 연산
+ * map, filter : **내부 상태를 갖지 않는 연산** (stateless operation)
+ * reduce, sum, max : 내부 상태의 크기는 한정되어 있다. 
+ * sorted, distinct : 요소를 정렬하거나 중복을 제거하려면 과거의 이력을 알고 있어야 한다. **내부 상태를 갖는 연산** (stateful operation)
+
+### 숫자형 스트림
+```java
+int calories = menu.stream()
+                   .map(Dish::getCalories)
+                   .reduce(0, Integer::sum);
+```
+위 코드는 박싱 비용이 숨어 있다.
+```java
+int calories = menu.stream()
+                   .map(Dish::getCalories)
+                   .sum(); // 에러 발생
+```
+위 코드는 Stream<T> 에는 sum() 메소드가 존재하지 않으므로 에러가 발생한다.
+이를 위해 기본형 특화 스트림을 제공한다.
+```java
+int calories = menu.stream()
+                   .mapToInt(Dish::getCalories)
+                   .sum();
+```
 
 
