@@ -126,8 +126,47 @@ import static java.util.Comparator.comparing;
 inventory.sort(comparing((a) -> a.getWeight()));
 ```
 
-#### 4.메서드 레퍼런스 사용
+#### 4. 메서드 레퍼런스 사용
 ```java
 import static java.util.Comparator.comparing;
 inventory.sort(comparing(Apple::getWeight));
 ```
+
+### 람다 표현식을 조합할 수 있는 유용 메서드
+#### Comparator 조합
+* revered, thenComparing
+역배열
+```java
+Inventory.sort(comparing(Apple::getWeight).revered));
+```
+조합 (무게를 내림차순으로, 무게가 같으면 국가별로 정렬)
+```java
+Inventory.sort(comparing(Apple::getWeight)
+         .revered));
+         .thenComparing(Apple::getContry));
+```
+
+#### Predicate 조합
+* negate, and, or
+* a.or(b).and(c) => (a || b) && c
+```java
+Predicate<Apple> redApple = (a) -> "red".equals(a.getColor());
+Predicate<Apple> notRedApple = redApple.negate();
+Predicate<Apple> redAndHeavyApple = redApple.and(a -> a.getWeight() > 150);
+Predicate<Apple> redOrGreenApple = redApple.or(a -> "red".equals(a.getColor()));
+```
+
+#### Function 조합
+* compose, andThen
+```java
+Function<Integer, Integer> f = x -> x + 1;
+Function<Integer, Integer> g = x -> x * 2;
+Function<Integer, Integer> h1 = f.andThen(g); // g(f(x))
+Function<Integer, Integer> h2 = f.compose(g); // f(g(x))
+int result1 = h1.apply(1); // result1 is 4
+int result2 = h2.apply(1); // result2 is 3
+```
+
+## 4장. 스트림 소개
+
+
