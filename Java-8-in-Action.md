@@ -169,4 +169,38 @@ int result2 = h2.apply(1); // result2 is 3
 
 ## 4장. 스트림 소개
 
+### 예제) 저칼로리의 요리명을 반환하고, 칼로리를 기준으로 요리를 정렬 하라
+#### 자바 7
+```java
+List<Dish> lowCaloricDishes = new ArrayList<>();
+for (Dish d: menu) {
+    if (d.getCalories() < 400) {
+        lowCaloricDishes.add(d)
+    }
+}
+
+Collections.sort(lowCaloricDishes, new Comparator<Dish>() {
+    public int compare(Dish d1, Dish d2) {
+        return Integer.compare(d1.getCalories(), d2.getCalories());
+    }
+});
+
+List<String> lowCaloricDishesName = new ArrayList<>();
+for (Dish d: lowCaloricDishes) {
+    lowCaloricDishesName.add(d.getName());
+}
+```
+
+#### 자바 8
+```java
+import static java.util.Comparator.comparing;
+import static java.util.stream.Collectors.toList;
+
+List<String> lowCaloricDishesname = mene.stream().filter(d -> d.getCalories() < 400)
+                                                 .sorted(comparing(Dish::getCalories))
+                                                 .map(Dish::getName)
+                                                 .collect(toList());
+```
+
+
 
