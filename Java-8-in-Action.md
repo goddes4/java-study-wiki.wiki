@@ -369,5 +369,13 @@ Stream.generate(Math::random)
 
 ## 6. 스트림으로 데이터 수집
 
-
-
+### 같은 연산의 다양한 방식
+ * 다음은 하나의 연산을 다양한 방법으로 해결할 수 있음을 보여준다.
+ * 스트림 인터페이스 제공 메서드를 이용하는 것에 비해 컬렉터를 이용하는 코드가 더 복잡하다는 사실도 보여준다.
+ * 컬렉터는 코드가 좀더 복잡한 대신 재사용성과 커스터마이즈 가능성을 제공한다.
+ * 문제를 해결할 수 있는 다양한 방법중에 가장 일반적으로 문제에 특화된 해결책을 고르는 것이 바람직하다. (가독성과 성능)
+```java
+int totalCalories1 = menu.stream().collect(reducing(0, Dish::getCalories, Integer::sum));
+int totalCalories2 = menu.stream().map(Dish::getCalories).reduce(Integer::sum)).get();
+int totalCalories3 = menu.stream().mapToInt(Dish::getCalories).sum();
+```
