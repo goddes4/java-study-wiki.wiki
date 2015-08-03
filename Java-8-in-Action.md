@@ -380,7 +380,7 @@ int totalCalories2 = menu.stream().map(Dish::getCalories).reduce(Integer::sum)).
 int totalCalories3 = menu.stream().mapToInt(Dish::getCalories).sum();
 ```
 ```java
-String shortMenu1 = menu.stream().map(Dish::getName).collect(reducing((s1, s2) -> s1 + s2)).get();
 String shortMenu1 = menu.stream().collect(reducing("", Dish::getName, (s1, s2) -> s1 + s2)); 
+String shortMenu2 = menu.stream().map(Dish::getName).collect(reducing((s1, s2) -> s1 + s2)).get();
 String shortMenu3 = menu.stream().map(Dish::getName).collect(joining());
 ```
