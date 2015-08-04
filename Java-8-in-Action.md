@@ -384,3 +384,10 @@ String shortMenu1 = menu.stream().collect(reducing("", Dish::getName, (s1, s2) -
 String shortMenu2 = menu.stream().map(Dish::getName).collect(reducing((s1, s2) -> s1 + s2)).get();
 String shortMenu3 = menu.stream().map(Dish::getName).collect(joining());
 ```
+
+### 그룹화
+```java
+Map<Dish.Type, List<Dish>> dishesByType = menu.stream().collect(groupingBy(Dish::getType));
+```
+{FISH=[prawns, salmon], OTHER=[french fries, rice, pizza], MEAT=[pork, beef, chicken]}
+
